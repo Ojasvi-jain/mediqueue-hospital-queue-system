@@ -211,6 +211,10 @@ The code follows a layered architecture: **UI → Service → DAO → Database**
 
 - **`JAVA_HOME` not set / wrong Java version**: install JDK 17+ and make sure `java -version` shows 17 or newer.
 - **`mvnw.cmd` is not recognized** in PowerShell: run it as `.\mvnw.cmd javafx:run`.
+- **`permission denied: ./mvnw`** on macOS / Linux: make the wrapper executable once with `chmod +x mvnw`.
+- **macOS says "Unable to locate a Java Runtime"** although you installed Java with Homebrew (`brew install openjdk@17`): Homebrew does not register it with the system, so point `JAVA_HOME` at it before running:
+  `export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`
+- **`./mvnw: no such file or directory`**: you are not in the project folder. `cd mediqueue-hospital-queue-system` first.
 - **The app shows old dates**: sample appointments are created relative to the day the database was first made. Click **Reset Demo Data** (reception desk) to regenerate today's queues.
 - **Need a clean database**: close the app and delete the `data/` folder.
 - **The window is cut off on a small or high-DPI screen**: the app sizes itself to your screen at start-up; maximise the window or lower the display scaling if a page still does not fit.
